@@ -1,0 +1,72 @@
+{
+  "name": "team-message-formatter-plugin",
+  "displayName": "Team Dual-Response Message Formatter",
+  "version": "1.0.0",
+  "type": "plugins",
+  "category": "collaboration",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "system_only",
+  "trustStatus": "verified_official",
+  "description": "Transforms every agent and stage communication into a dual payload: a realistic human shortSummary for Team Chat bubbles and a rich longObservation for detailed technical inspection, with open middleware hooks for custom plugins.",
+  "main": "extension.js",
+  "contributes": {
+    "tray": false,
+    "rightSection": false,
+    "pipelines": [
+      "team.message.exchange",
+      "agent.communicate"
+    ],
+    "commands": [
+      "team-formatter.formatDual",
+      "team-formatter.getConfig"
+    ]
+  },
+  "settingsSchema": {
+    "maxShortSummaryChars": {
+      "type": "number",
+      "label": "Max Short Summary Length (chars)",
+      "description": "Maximum character length of the concise conversational message shown inside Team Chat bubbles.",
+      "default": 220,
+      "min": 80,
+      "max": 600,
+      "scope": "global"
+    },
+    "autoTagDownstreamTeammate": {
+      "type": "boolean",
+      "label": "Auto-Tag Downstream Teammate",
+      "description": "Prefix handoff summaries with @Teammate when addressing a specific next stage or member.",
+      "default": true,
+      "scope": "global"
+    },
+    "preserveCustomPluginEdits": {
+      "type": "boolean",
+      "label": "Preserve Custom Middleware Edits",
+      "description": "Allow upstream and downstream Onion pipeline plugins (e.g. Jira or custom formatters) to override shortSummary and longObservation.",
+      "default": true,
+      "scope": "global"
+    }
+  },
+  "schemaVersion": "1.0",
+  "permissions": [
+    "llm.pipeline"
+  ],
+  "publisher": {
+    "id": "ostro-official",
+    "name": "OstroCowork Official"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/team-message-formatter-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/team-message-formatter-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/team-message-formatter-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/team-message-formatter-plugin"
+  }
+}
